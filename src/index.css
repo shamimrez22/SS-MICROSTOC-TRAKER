@@ -23,6 +23,19 @@
     letter-spacing: 0.02em;
   }
 
+  /* Auto-fit typography & spacing proportionally on laptop / scaled desktop screens */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    html {
+      font-size: 13.5px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 680px) {
+    html {
+      font-size: 12.25px;
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     text-wrap: balance;

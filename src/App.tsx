@@ -748,11 +748,11 @@ export default function App() {
 
         {/* Persistent Left Sidebar (3 Minimal Items matching Command Center layout) */}
         <aside
-          className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-[256px] shrink-0 bg-[#100c0a] border-r border-[#2a2019] flex flex-col transition-transform duration-200 ${
+          className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-[220px] shrink-0 bg-[#100c0a] border-r border-[#2a2019] flex flex-col transition-transform duration-200 ${
             mobileNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }`}
         >
-          <div className="h-16 px-5 border-b border-[#2a2019] flex items-center justify-between shrink-0">
+          <div className="h-13 px-4 border-b border-[#2a2019] flex items-center justify-between shrink-0">
             <button
               type="button"
               onClick={() => handleNavigate('dashboard')}
@@ -819,9 +819,7 @@ export default function App() {
         >
           {/* Clean Dark Top Bar */}
           <header
-            className={`sticky top-0 z-30 bg-[#0f0c0a]/95 backdrop-blur border-b border-[#2a2019] px-4 lg:px-6 flex items-center justify-between gap-4 shrink-0 ${
-              activeSection === 'calendar' ? 'h-13' : 'h-16'
-            }`}
+            className="sticky top-0 z-30 h-13 bg-[#0f0c0a]/95 backdrop-blur border-b border-[#2a2019] px-4 lg:px-5 flex items-center justify-between gap-4 shrink-0"
           >
             <div className="flex items-center gap-3 flex-1 min-w-0">
               <button
@@ -933,7 +931,7 @@ export default function App() {
             className={`flex-1 w-full mx-auto ${
               activeSection === 'calendar'
                 ? 'p-2 sm:p-2.5 max-w-full flex flex-col min-h-0 overflow-hidden'
-                : 'p-4 sm:p-6 lg:p-8 max-w-[1520px]'
+                : 'p-3 sm:p-4 lg:px-5 lg:py-3 max-w-[1600px]'
             }`}
           >
             {activeSection === 'dashboard' && (

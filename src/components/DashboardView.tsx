@@ -487,80 +487,77 @@ export function DashboardView({
   const focusUrgency = focusEv ? getUrgencyMeta(focusEv.ms.daysUntilEvent, focusEv.ms.daysUntilStart) : null;
 
   return (
-    <div className="space-y-4">
-      {/* COMMAND HEADER */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div className="space-y-0.5">
-          <div className="text-[10px] font-extrabold tracking-widest text-orange-400">
-            MICROSTOCK INTELLIGENCE
+    <div className="space-y-2.5">
+      {/* COMPACT SINGLE-ROW COMMAND HEADER */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-[10px] font-extrabold tracking-widest text-orange-400 leading-none mb-0.5">
+            SS MICROSTOCK INTELLIGENCE
           </div>
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-stone-50 tracking-tight leading-tight">
+          <h1 className="text-lg sm:text-xl font-black text-stone-50 tracking-tight leading-tight">
             YOUR DESIGN COMMAND CENTER
           </h1>
-          <p className="text-[11px] font-semibold text-stone-400">
-            DAILY EVENT BRIEFING, EVERGREEN NICHE VIDEO &amp; 7-DAY WORK QUEUE.
-          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           {onSyncLiveHolidays && (
             <button
               type="button"
               onClick={() => void onSyncLiveHolidays()}
               disabled={syncingHolidays}
-              className="px-4 py-2.5 rounded-xl bg-[#18130f] hover:bg-[#231b15] border border-emerald-500/40 text-emerald-300 text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors disabled:opacity-60"
+              className="px-3 py-1.5 rounded-lg bg-[#18130f] hover:bg-[#231b15] border border-emerald-500/40 text-emerald-300 text-[11px] font-extrabold inline-flex items-center gap-1.5 transition-colors disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncingHolidays ? 'animate-spin' : ''}`} />
-              {syncingHolidays ? 'SYNCING...' : 'SYNC LIVE HOLIDAYS'}
+              {syncingHolidays ? 'SYNCING...' : 'SYNC HOLIDAYS'}
             </button>
           )}
           <button
             type="button"
             onClick={() => onNavigate('calendar')}
-            className="px-4 py-2.5 rounded-xl bg-[#18130f] hover:bg-[#231b15] border border-[#352920] text-stone-100 text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-[#18130f] hover:bg-[#231b15] border border-[#352920] text-stone-100 text-[11px] font-extrabold inline-flex items-center gap-1.5 transition-colors"
           >
-            OPEN EVENT CALENDAR
+            CALENDAR
             <ArrowUpRight className="w-3.5 h-3.5 text-orange-400" />
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('search')}
-            className="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-stone-950 text-xs font-extrabold inline-flex items-center gap-1.5 shadow-[0_0_24px_-6px_rgba(249,115,22,0.75)] transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-400 text-stone-950 text-[11px] font-extrabold inline-flex items-center gap-1.5 shadow-[0_0_20px_-6px_rgba(249,115,22,0.75)] transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            RESEARCH OPPORTUNITIES
+            RESEARCH
           </button>
         </div>
       </div>
 
       {/* SEPARATE TOP DASHBOARD OPTION BUTTONS */}
-      <nav aria-label="Dashboard sections" className="flex flex-wrap items-center gap-2.5">
+      <nav aria-label="Dashboard sections" className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setActiveTab('today')}
-          className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap transition-all ${
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
             activeTab === 'today'
-              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_20px_-6px_rgba(249,115,22,0.7)]'
+              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_16px_-6px_rgba(249,115,22,0.7)]'
               : 'bg-[#15110e] text-stone-300 border-[#2e231b] hover:border-orange-500/45 hover:text-white'
           }`}
         >
-          <Clock className="w-4 h-4" />
+          <Clock className="w-3.5 h-3.5" />
           TODAY
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('queue')}
-          className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap transition-all ${
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
             activeTab === 'queue'
-              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_20px_-6px_rgba(249,115,22,0.7)]'
+              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_16px_-6px_rgba(249,115,22,0.7)]'
               : 'bg-[#15110e] text-stone-300 border-[#2e231b] hover:border-orange-500/45 hover:text-white'
           }`}
         >
-          <ListChecks className="w-4 h-4" />
+          <ListChecks className="w-3.5 h-3.5" />
           7-DAY QUEUE
           <span
-            className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold leading-none ${
+            className={`px-1.5 py-0.5 rounded text-[9px] font-extrabold leading-none ${
               activeTab === 'queue'
                 ? 'bg-stone-950/20 text-stone-950'
                 : 'bg-orange-500/20 text-orange-300'
@@ -573,54 +570,54 @@ export function DashboardView({
         <button
           type="button"
           onClick={() => setActiveTab('search')}
-          className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap transition-all ${
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
             activeTab === 'search'
-              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_20px_-6px_rgba(249,115,22,0.7)]'
+              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_16px_-6px_rgba(249,115,22,0.7)]'
               : 'bg-[#15110e] text-stone-300 border-[#2e231b] hover:border-orange-500/45 hover:text-white'
           }`}
         >
-          <Search className="w-4 h-4" />
+          <Search className="w-3.5 h-3.5" />
           MARKET SEARCH
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('top')}
-          className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap transition-all ${
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
             activeTab === 'top'
-              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_20px_-6px_rgba(249,115,22,0.7)]'
+              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_16px_-6px_rgba(249,115,22,0.7)]'
               : 'bg-[#15110e] text-stone-300 border-[#2e231b] hover:border-orange-500/45 hover:text-white'
           }`}
         >
-          <TrendingUp className="w-4 h-4" />
+          <TrendingUp className="w-3.5 h-3.5" />
           TOP SELLING
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('calendar')}
-          className={`rounded-xl border px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 whitespace-nowrap transition-all ${
+          className={`rounded-lg border px-3 py-1.5 text-[11px] font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
             activeTab === 'calendar'
-              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_20px_-6px_rgba(249,115,22,0.7)]'
+              ? 'bg-orange-500 text-stone-950 border-orange-400 shadow-[0_0_16px_-6px_rgba(249,115,22,0.7)]'
               : 'bg-[#15110e] text-stone-300 border-[#2e231b] hover:border-orange-500/45 hover:text-white'
           }`}
         >
-          <CalendarDays className="w-4 h-4" />
+          <CalendarDays className="w-3.5 h-3.5" />
           CALENDAR
         </button>
       </nav>
 
       {/* 1. TODAY TAB — ZERO-SCROLL COMPACT DATE STRIP + DUAL VIDEO DISPLAYS + 4 KPI CARDS */}
       {activeTab === 'today' && (
-        <div className="space-y-4">
+        <div className="space-y-2.5">
           {/* Compact Single-Row Today's Date & Next Actionable Event Strip */}
-          <section className="relative overflow-hidden bg-gradient-to-r from-[#1c140e] via-[#15100c] to-[#19130f] border border-[#32261d] rounded-2xl px-5 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 min-w-0">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/35 text-[10px] font-extrabold text-orange-300 shrink-0">
+          <section className="relative overflow-hidden bg-gradient-to-r from-[#1c140e] via-[#15100c] to-[#19130f] border border-[#32261d] rounded-xl px-4 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/35 text-[9px] font-extrabold text-orange-300 shrink-0">
                 <Flame className="w-3 h-3 text-orange-400" />
                 {todayDisplay.weekday}
               </div>
-              <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-none shrink-0">
+              <div className="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-none shrink-0">
                 {todayDisplay.dayNum} {todayDisplay.monthYear}
               </div>
               {focusEv && focusUrgency && (
@@ -688,19 +685,19 @@ export function DashboardView({
           />
 
           {/* Compact 4-Column KPI Stat Row */}
-          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5">
             <button
               type="button"
               onClick={() => setActiveTab('queue')}
-              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-orange-500/40 rounded-xl px-4 py-3 flex items-center justify-between gap-2 transition-all"
+              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-orange-500/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 transition-all"
             >
               <div>
                 <div className="text-[10px] font-extrabold text-stone-400">7-DAY QUEUE</div>
-                <div className="text-2xl font-extrabold text-white tabular-nums leading-tight">
+                <div className="text-xl font-extrabold text-white tabular-nums leading-tight">
                   {eventStats.activeCount}
                 </div>
               </div>
-              <div className="w-9 h-9 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center shrink-0">
                 <ListChecks className="w-4 h-4 text-orange-400" />
               </div>
             </button>
@@ -708,15 +705,15 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => setActiveTab('queue')}
-              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-emerald-500/40 rounded-xl px-4 py-3 flex items-center justify-between gap-2 transition-all"
+              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-emerald-500/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 transition-all"
             >
               <div>
                 <div className="text-[10px] font-extrabold text-stone-400">DONE (7D)</div>
-                <div className="text-2xl font-extrabold text-white tabular-nums leading-tight">
+                <div className="text-xl font-extrabold text-white tabular-nums leading-tight">
                   {eventStats.doneCount}
                 </div>
               </div>
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               </div>
             </button>
@@ -724,15 +721,15 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => setActiveTab('queue')}
-              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-stone-500/40 rounded-xl px-4 py-3 flex items-center justify-between gap-2 transition-all"
+              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-stone-500/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 transition-all"
             >
               <div>
                 <div className="text-[10px] font-extrabold text-stone-400">PAST (≤14D)</div>
-                <div className="text-2xl font-extrabold text-stone-300 tabular-nums leading-tight">
+                <div className="text-xl font-extrabold text-stone-300 tabular-nums leading-tight">
                   {eventStats.pastCount}
                 </div>
               </div>
-              <div className="w-9 h-9 rounded-lg bg-stone-800 border border-stone-700 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-stone-800 border border-stone-700 flex items-center justify-center shrink-0">
                 <Clock className="w-4 h-4 text-stone-400" />
               </div>
             </button>
@@ -740,15 +737,15 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => setActiveTab('calendar')}
-              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-orange-500/40 rounded-xl px-4 py-3 flex items-center justify-between gap-2 transition-all"
+              className="text-left bg-[#15110e] hover:bg-[#1c1611] border border-[#2c221b] hover:border-orange-500/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 transition-all"
             >
               <div>
                 <div className="text-[10px] font-extrabold text-stone-400">UPCOMING (90D)</div>
-                <div className="text-2xl font-extrabold text-white tabular-nums leading-tight">
+                <div className="text-xl font-extrabold text-white tabular-nums leading-tight">
                   {eventStats.upcoming90.length}
                 </div>
               </div>
-              <div className="w-9 h-9 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center shrink-0">
                 <CalendarDays className="w-4 h-4 text-orange-400" />
               </div>
             </button>

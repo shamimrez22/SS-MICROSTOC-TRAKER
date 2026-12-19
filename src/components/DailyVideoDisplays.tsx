@@ -297,8 +297,8 @@ function IndependentWhiteSlider({
       className={`bg-white text-stone-900 border-2 ${styles.border} rounded-2xl overflow-hidden flex flex-col shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)]`}
     >
       {/* Top Bar */}
-      <div className={`px-4 py-2.5 border-b ${styles.topBar} flex items-center justify-between gap-2`}>
-        <div className={`inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-wide min-w-0 ${styles.accentText}`}>
+      <div className={`px-3.5 py-1.5 border-b ${styles.topBar} flex items-center justify-between gap-2`}>
+        <div className={`inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-wide min-w-0 ${styles.accentText}`}>
           {isOrange ? <Flame className="w-3.5 h-3.5 shrink-0" /> : <Sparkles className="w-3.5 h-3.5 shrink-0" />}
           <span className="truncate">{headerTitle}</span>
         </div>
@@ -319,11 +319,11 @@ function IndependentWhiteSlider({
       </div>
 
       {/* Independent White Slide Viewport */}
-      <div className="relative overflow-hidden flex-1 min-h-[208px] bg-white">
+      <div className="relative overflow-hidden flex-1 min-h-[168px] bg-white">
         {/* Subtle decorative corner ring */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -right-12 -bottom-16 w-44 h-44 rounded-full border-2 ${styles.ring}`}
+          className={`pointer-events-none absolute -right-12 -bottom-16 w-40 h-40 rounded-full border-2 ${styles.ring}`}
         />
 
         {/* Prev Arrow */}
@@ -331,9 +331,9 @@ function IndependentWhiteSlider({
           type="button"
           onClick={() => setActive((prev) => (prev - 1 + slides.length) % slides.length)}
           aria-label="Previous slide"
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 hover:bg-stone-900 text-stone-700 hover:text-white border border-stone-300 flex items-center justify-center shadow-sm transition-colors"
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-white/95 hover:bg-stone-900 text-stone-700 hover:text-white border border-stone-300 flex items-center justify-center shadow-sm transition-colors"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <ChevronLeft className="w-3.5 h-3.5" />
         </button>
 
         {/* Next Arrow */}
@@ -341,9 +341,9 @@ function IndependentWhiteSlider({
           type="button"
           onClick={() => setActive((prev) => (prev + 1) % slides.length)}
           aria-label="Next slide"
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white/95 hover:bg-stone-900 text-stone-700 hover:text-white border border-stone-300 flex items-center justify-center shadow-sm transition-colors"
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-white/95 hover:bg-stone-900 text-stone-700 hover:text-white border border-stone-300 flex items-center justify-center shadow-sm transition-colors"
         >
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3.5 h-3.5" />
         </button>
 
         {/* Horizontal Slide Track */}
@@ -354,11 +354,11 @@ function IndependentWhiteSlider({
           {slides.map((slide) => (
             <div
               key={slide.id}
-              className="w-full shrink-0 px-11 py-4 flex flex-col justify-center gap-2.5"
+              className="w-full shrink-0 px-9 py-2.5 flex flex-col justify-center gap-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2">
-                  <span className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${styles.iconBox}`}>
+                <div className="inline-flex items-center gap-1.5">
+                  <span className={`w-6 h-6 rounded-md border flex items-center justify-center shrink-0 ${styles.iconBox}`}>
                     {renderIcon(slide.icon)}
                   </span>
                   <span className={`text-[10px] font-extrabold tracking-widest ${styles.accentText}`}>
@@ -378,25 +378,25 @@ function IndependentWhiteSlider({
                 )}
               </div>
 
-              <h2 className="text-lg sm:text-xl font-extrabold text-stone-900 leading-tight tracking-tight">
+              <h2 className="text-base sm:text-lg font-extrabold text-stone-900 leading-tight tracking-tight">
                 {slide.headline}
               </h2>
 
               {slide.body && (
-                <p className="text-xs font-bold text-stone-700 leading-relaxed line-clamp-3">
+                <p className="text-[11px] font-bold text-stone-700 leading-snug line-clamp-2">
                   {slide.body}
                 </p>
               )}
 
               {slide.keywords && slide.keywords.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                <div className="flex flex-wrap gap-1 pt-0.5">
                   {slide.keywords.slice(0, 8).map((kw) => (
                     <button
                       key={kw}
                       type="button"
                       onClick={() => onCopyKeyword(kw)}
                       title="Click to copy keyword"
-                      className={`px-2 py-1 rounded-md bg-stone-100 border border-stone-300 text-[9px] font-extrabold text-stone-800 transition-colors ${styles.tagHover}`}
+                      className={`px-1.5 py-0.5 rounded bg-stone-100 border border-stone-300 text-[9px] font-extrabold text-stone-800 transition-colors ${styles.tagHover}`}
                     >
                       {kw}
                     </button>
@@ -405,7 +405,7 @@ function IndependentWhiteSlider({
               )}
 
               {slide.subline && (
-                <div className="text-[10px] font-mono font-bold text-stone-500 pt-0.5">
+                <div className="text-[9px] font-mono font-bold text-stone-500">
                   {slide.subline}
                 </div>
               )}
@@ -415,7 +415,7 @@ function IndependentWhiteSlider({
       </div>
 
       {/* Bottom Controls: Dots + Action Buttons */}
-      <div className="px-4 py-2.5 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-3.5 py-2 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           {slides.map((slide, idx) => (
             <button
