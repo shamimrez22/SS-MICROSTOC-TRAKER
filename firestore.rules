@@ -1,0 +1,137 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isValidId(docId) {
+      return docId is string
+        && docId.size() >= 1
+        && docId.size() <= 128
+        && docId.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incomingData() {
+      return request.resource.data;
+    }
+
+    function existingData() {
+      return resource.data;
+    }
+
+    function isValidWorkspace(d, uid) {
+      return d.keys().hasAll(['ownerId', 'defaultLeadTimeDays', 'timezone', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly([
+          'ownerId',
+          'displayName',
+          'email',
+          'defaultLeadTimeDays',
+          'timezone',
+          'selectedGeminiModel',
+          'createdAt',
+          'updatedAt'
+        ])
+        && d.ownerId is string
+        && d.ownerId == uid
+        && d.ownerId == request.auth.uid
+        && (!('displayName' in d) || (d.displayName is string && d.displayName.size() <= 120))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 200))
+        && d.defaultLeadTimeDays is int
+        && d.defaultLeadTimeDays >= 1
+        && d.defaultLeadTimeDays <= 180
+        && d.timezone is string
+        && d.timezone.size() >= 1
+        && d.timezone.size() <= 80
+        && (!('selectedGeminiModel' in d) || (d.selectedGeminiModel is string && d.selectedGeminiModel in ['gemini-helium', 'gemini-3.5-flash-lite']))
+        && d.createdAt is timestamp
+        && d.updatedAt is timestamp;
+    }
+
+    function isValidDomainDoc(d, uid, key) {
+      return d.keys().hasAll(['ownerId', 'recordKey', 'payload', 'updatedAt'])
+        && d.keys().hasOnly(['ownerId', 'recordKey', 'payload', 'updatedAt'])
+        && d.ownerId is string
+        && d.ownerId == uid
+        && d.ownerId == request.auth.uid
+        && d.recordKey is string
+        && d.recordKey == key
+        && d.recordKey in [
+          'events',
+          'designs',
+          'tasks',
+          'collections',
+          'production',
+          'keywords',
+          'keywordCollections',
+          'seo',
+          'sales',
+          'research',
+          'sources',
+          'notifications',
+          'preferences',
+          'countries',
+          'audit'
+        ]
+        && d.payload is map
+        && d.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidWorkspace(incomingData(), userId)
+        && incomingData().createdAt == request.time
+        && incomingData().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidWorkspace(incomingData(), userId)
+        && incomingData().ownerId == existingData().ownerId
+        && incomingData().createdAt == existingData().createdAt
+        && incomingData().updatedAt == request.time
+        && incomingData().diff(existingData()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'defaultLeadTimeDays',
+          'timezone',
+          'selectedGeminiModel',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /records/{recordId} {
+        allow get: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(recordId)
+          && isOwner(userId)
+          && isValidDomainDoc(incomingData(), userId, recordId)
+          && incomingData().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(recordId)
+          && isOwner(userId)
+          && isValidDomainDoc(incomingData(), userId, recordId)
+          && incomingData().ownerId == existingData().ownerId
+          && incomingData().recordKey == existingData().recordKey
+          && incomingData().updatedAt == request.time
+          && incomingData().diff(existingData()).affectedKeys().hasOnly(['payload', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(recordId) && isOwner(userId);
+      }
+    }
+  }
+}

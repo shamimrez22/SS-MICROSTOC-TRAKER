@@ -1,0 +1,6 @@
+{
+  "name": "SS Microstock Intelligence",
+  "description": "AI-powered global event intelligence, market research, buyer keyword analytics, and daily design planning platform for commercial microstock contributors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

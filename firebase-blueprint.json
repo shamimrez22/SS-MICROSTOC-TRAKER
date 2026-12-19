@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "User Workspace Profile",
+      "description": "Private user profile and application preferences isolated by owner UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "defaultLeadTimeDays": { "type": "integer" },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "selectedGeminiModel": { "type": "string", "enum": ["gemini-helium", "gemini-3.5-flash-lite"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "defaultLeadTimeDays", "timezone", "createdAt", "updatedAt"]
+    },
+    "UserCollectionDoc": {
+      "title": "Workspace Domain Record",
+      "description": "Owner-scoped document storing synced events, designs, tasks, collections, production, keywords, SEO, sales, research, sources, or notifications.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordKey": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "payload": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recordKey", "payload", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Private owner-only user workspace profile and preferences."
+    },
+    "/users/{userId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/UserCollectionDoc" },
+      "description": "Owner-only synced workspace state documents keyed by module domain (events, designs, tasks, collections, production, keywords, seo, sales, research, sources, notifications, audit)."
+    }
+  }
+}

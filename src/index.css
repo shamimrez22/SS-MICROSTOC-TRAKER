@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0c0a09;
+    color: #fafaf9;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0c0a09;
+    color: #fafaf9;
+    overflow-x: hidden;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  button, a, label, th, td, input, select, textarea, option {
+    text-transform: uppercase;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    text-transform: uppercase;
+    color: #78716c;
+  }
+
+  /* Keep URLs and code readable while honoring uppercase visual aesthetic on UI copy */
+  input[type="url"],
+  input[type="email"] {
+    text-transform: none;
+  }
+
+  button:not(:disabled), a {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm obsidian & orange scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14100d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d2e24;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Neon lighting glow animations for actionable calendar events */
+@keyframes cal-glow-orange {
+  0%, 100% {
+    box-shadow: 0 0 14px -3px rgba(249, 115, 22, 0.55), inset 0 0 14px -6px rgba(249, 115, 22, 0.35);
+    border-color: rgba(249, 115, 22, 0.72);
+  }
+  50% {
+    box-shadow: 0 0 26px -1px rgba(249, 115, 22, 0.92), inset 0 0 20px -4px rgba(249, 115, 22, 0.52);
+    border-color: rgba(251, 146, 60, 1);
+  }
+}
+
+@keyframes cal-glow-emerald {
+  0%, 100% {
+    box-shadow: 0 0 14px -3px rgba(16, 185, 129, 0.55), inset 0 0 14px -6px rgba(16, 185, 129, 0.32);
+    border-color: rgba(16, 185, 129, 0.72);
+  }
+  50% {
+    box-shadow: 0 0 26px -1px rgba(16, 185, 129, 0.92), inset 0 0 20px -4px rgba(16, 185, 129, 0.5);
+    border-color: rgba(52, 211, 153, 1);
+  }
+}
+
+@keyframes cal-glow-amber {
+  0%, 100% {
+    box-shadow: 0 0 12px -4px rgba(245, 158, 11, 0.45), inset 0 0 12px -6px rgba(245, 158, 11, 0.28);
+    border-color: rgba(245, 158, 11, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 22px -2px rgba(245, 158, 11, 0.8), inset 0 0 18px -5px rgba(245, 158, 11, 0.45);
+    border-color: rgba(251, 191, 36, 0.95);
+  }
+}
+
+.animate-glow-orange {
+  animation: cal-glow-orange 2.4s ease-in-out infinite;
+}
+
+.animate-glow-emerald {
+  animation: cal-glow-emerald 2.4s ease-in-out infinite;
+}
+
+.animate-glow-amber {
+  animation: cal-glow-amber 2.8s ease-in-out infinite;
+}
+
+/* Motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
